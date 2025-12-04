@@ -1,0 +1,19 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: producer
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS}
+    replicas: 2
+    partitions: 5
+    admin:
+      auto-create-topics: false
+    topic: math-topic
+    producer:
+      max-block-ms: 5000
+      bootstrap-servers: ${spring.kafka.bootstrap-servers}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
